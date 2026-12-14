@@ -1,13 +1,19 @@
 (function () {
   const form = document.getElementById('qualificationForm');
-  const errorBox = document.getElementById('formError');
+  const steps = [...document.querySelectorAll('.wizard-step')];
+  const pills = [...document.querySelectorAll('.step-pill')];
+  const progressFill = document.getElementById('stepProgressFill');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
   const submitBtn = document.getElementById('submitBtn');
   const btnText = submitBtn.querySelector('.btn-text');
   const btnLoader = submitBtn.querySelector('.btn-loader');
-  const progressFill = document.getElementById('progressFill');
-  const progressText = document.getElementById('progressText');
+  const errorBox = document.getElementById('formError');
   const successScreen = document.getElementById('successScreen');
   const qualBadge = document.getElementById('qualBadge');
+
+  let currentStep = 1;
+  const totalSteps = steps.length;
 
   // Capture UTM parameters + fbclid for exact ad-level attribution
   const params = new URLSearchParams(window.location.search);
@@ -18,43 +24,21 @@
     fbclid: params.get('fbclid') || ''
   };
 
+  function isPixelReady() {
+    const id = window.ADFORGE_CONFIG && window.ADFORGE_CONFIG.META_PIXEL_ID;
+    return id && !id.startsWith('__');
+  }
+
   // Fire ViewContent once when user starts filling the form
   let startedForm = false;
   form.addEventListener('focusin', () => {
     if (!startedForm) {
       startedForm = true;
       if (typeof window.fbq === 'function' && isPixelReady()) {
-        window.fbq('track', 'ViewContent', { content_name: 'AdForge AI Long Form Started' });
+        window.fbq('track', 'ViewContent', { content_name: 'AdForge AI Application Started' });
       }
     }
   });
-
-  function isPixelReady() {
-    const id = window.ADFORGE_CONFIG && window.ADFORGE_CONFIG.META_PIXEL_ID;
-    return id && !id.startsWith('__');
-  }
-
-  // Progress bar updater
-  const requiredNames = ['name', 'whatsapp', 'age', 'governorate', 'availability', 'work_type', 'english', 'pc_specs', 'portfolio_1', 'role', 'consistency', 'speed', 'salary', 'revisions'];
-  function updateProgress() {
-    let filled = 0;
-    requiredNames.forEach(n => {
-      const els = form.querySelectorAll(`[name="${n}"]`);
-      if (!els.length) return;
-      if (els[0].type === 'radio') {
-        if ([...els].some(r => r.checked)) filled++;
-      } else if (els[0].value.trim()) {
-        filled++;
-      }
-    });
-    const toolsCount = form.querySelectorAll('input[name="tools"]:checked').length;
-    if (toolsCount > 0) filled++;
-    const pct = Math.round((filled / (requiredNames.length + 1)) * 100);
-    progressFill.style.width = pct + '%';
-    progressText.textContent = pct + '% مكتمل';
-  }
-  form.addEventListener('input', updateProgress);
-  form.addEventListener('change', updateProgress);
 
   function isValidUrl(val) {
     const s = (val || '').trim();
@@ -62,7 +46,97 @@
     return /^https?:\/\/.+\..+/i.test(s) || /(drive\.google\.com|behance\.net|youtube\.com|youtu\.be|instagram\.com|tiktok\.com|vimeo\.com|github\.io|vercel\.app|framer\.app|canva\.com)/i.test(s);
   }
 
-  // Strict qualification engine — ONLY truly qualified pros trigger Meta Pixel 'Lead'
+  function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.classList.remove('hidden');
+  }
+
+  function clearError() {
+    errorBox.classList.add('hidden');
+  }
+
+  function renderStep(stepNum) {
+    currentStep = stepNum;
+    clearError();
+
+    steps.forEach(s => s.classList.toggle('active', parseInt(s.dataset.step, 10) === currentStep));
+    pills.forEach(p => {
+      const n = parseInt(p.dataset.step, 10);
+      p.classList.toggle('active', n === currentStep);
+      p.classList.toggle('done', n < currentStep);
+    });
+
+    progressFill.style.width = ((currentStep / totalSteps) * 100) + '%';
+    prevBtn.classList.toggle('hidden', currentStep === 1);
+    nextBtn.classList.toggle('hidden', currentStep === totalSteps);
+    submitBtn.classList.toggle('hidden', currentStep !== totalSteps);
+  }
+
+  function validateStep(stepNum) {
+    clearError();
+    const fd = new FormData(form);
+
+    if (stepNum === 1) {
+      if (!(fd.get('name') || '').trim() || !(fd.get('whatsapp') || '').trim() || !(fd.get('age') || '').trim() || !(fd.get('governorate') || '').trim()) {
+        showError('يرجى استكمال الاسم، رقم الواتساب، السن، والمحافظة.');
+        return false;
+      }
+      if (!fd.get('availability') || !fd.get('work_type') || !fd.get('english')) {
+        showError('يرجى تحديد وضع التفرغ، طبيعة العمل، ومستوى اللغة الإنجليزية.');
+        return false;
+      }
+    }
+
+    if (stepNum === 2) {
+      if (fd.getAll('tools').length === 0) {
+        showError('يرجى اختيار أداة واحدة على الأقل من الأدوات التي تتقنها.');
+        return false;
+      }
+      if (!fd.get('pc_specs')) {
+        showError('يرجى اختيار مواصفات جهازك الحالي.');
+        return false;
+      }
+    }
+
+    if (stepNum === 3) {
+      if (!isValidUrl(fd.get('portfolio_1'))) {
+        showError('يرجى إدخال رابط أعمال صحيح (يبدأ بـ https:// أو رابط Drive / Behance / YouTube / Instagram).');
+        return false;
+      }
+      if (!fd.get('role')) {
+        showError('يرجى تحديد دورك الفعلي في الأعمال المرفقة.');
+        return false;
+      }
+      if (((fd.get('consistency') || '').trim()).length < 10) {
+        showError('يرجى كتابة إجابة واضحة على السؤال العملي (ثبات الشخصية والمنتج).');
+        return false;
+      }
+    }
+
+    if (stepNum === 4) {
+      if (!(fd.get('speed') || '').trim() || !(fd.get('salary') || '').trim() || !fd.get('revisions')) {
+        showError('يرجى استكمال الإنتاجية الأسبوعية، توقعات الدخل، وأسلوب التعامل مع التعديلات.');
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  nextBtn.addEventListener('click', () => {
+    if (validateStep(currentStep)) {
+      renderStep(currentStep + 1);
+      document.getElementById('apply').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (currentStep > 1) {
+      renderStep(currentStep - 1);
+    }
+  });
+
+  // Strict qualification engine — ONLY genuinely qualified Full-Time 22+ pros trigger Meta Pixel 'Lead'
   function evaluateQualification(payload, toolsArr) {
     const reasons = [];
     const ageNum = parseInt(payload.age, 10) || 0;
@@ -74,7 +148,6 @@
     if (toolsArr.length < 2) reasons.push('أقل من أداتين احترافيتين');
     if ((payload.consistency || '').trim().length < 20) reasons.push('إجابة ثبات الشخصية قصيرة جداً');
 
-    // Compute 100-pt preview score
     let score = 0;
     if (isValidUrl(payload.portfolio_1)) score += 20;
     if (payload.availability.includes('Full-time')) score += 15;
@@ -96,17 +169,10 @@
     };
   }
 
-  function showError(msg) {
-    errorBox.textContent = msg;
-    errorBox.classList.remove('hidden');
-    errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    errorBox.classList.add('hidden');
+    if (!validateStep(4)) return;
 
-    // Collect form data
     const fd = new FormData(form);
     const toolsArr = fd.getAll('tools');
     const payload = {
@@ -131,27 +197,9 @@
       ...tracking
     };
 
-    // Required validation
-    if (!payload.name || !payload.whatsapp || !payload.age || !payload.governorate) {
-      return showError('يرجى استكمال البيانات الأساسية (الاسم، الواتساب، السن، المحافظة).');
-    }
-    if (!payload.availability || !payload.work_type || !payload.english || !payload.pc_specs) {
-      return showError('يرجى تحديد التفرغ وطبيعة الشغل ومستوى الإنجليزي ومواصفات الجهاز.');
-    }
-    if (toolsArr.length === 0) {
-      return showError('يرجى اختيار أداة واحدة على الأقل من الأدوات اللي بتشتغل بيها.');
-    }
-    if (!isValidUrl(payload.portfolio_1)) {
-      return showError('يرجى إدخال لينك بورتفوليو صحيح (يبدأ بـ https:// أو لينك Drive / Behance / YouTube / IG).');
-    }
-    if (!payload.role || payload.consistency.length < 10 || !payload.speed || !payload.salary || !payload.revisions) {
-      return showError('يرجى استكمال إجابات القسم الفني والسرعة وتوقعات الدخل.');
-    }
-
     const evalRes = evaluateQualification(payload, toolsArr);
     const finalData = { ...payload, ...evalRes };
 
-    // Disable button
     submitBtn.disabled = true;
     btnText.classList.add('hidden');
     btnLoader.classList.remove('hidden');
@@ -167,7 +215,7 @@
         });
       }
 
-      // CRITICAL: Fire Meta Pixel 'Lead' ONLY for genuinely qualified Full-Time 22+ pros!
+      // Fire Meta Pixel 'Lead' ONLY for genuinely qualified Full-Time 22+ pros
       if (typeof window.fbq === 'function' && isPixelReady()) {
         if (evalRes.qualified) {
           window.fbq('track', 'Lead', {
@@ -182,19 +230,21 @@
         }
       }
 
-      // Show Success Screen
       form.classList.add('hidden');
-      document.querySelector('.form-header').classList.add('hidden');
+      document.querySelector('.app-top').classList.add('hidden');
+      document.querySelector('.thin-progress').classList.add('hidden');
       successScreen.classList.remove('hidden');
       qualBadge.textContent = evalRes.qualified
-        ? '🎯 ملفك مستوفي الشروط المبدئية — جاري مراجعة البورتفوليو والتواصل معك قريباً!'
-        : '📋 تم حفظ بياناتك في قاعدة البيانات وسنتواصل معك في حال توفر فرص مناسبة لوضعك الحالي.';
-      successScreen.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        ? 'ملفك مستوفي الشروط المبدئية — جاري مراجعة البورتفوليو والتواصل معك عبر واتساب.'
+        : 'تم حفظ بياناتك بنجاح وسنتواصل معك في حال توفر فرص مناسبة لوضعك الحالي.';
+      document.getElementById('apply').scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (err) {
-      showError('حصل خطأ بسيط أثناء الإرسال — حاول تاني بعد ثواني.');
+      showError('حدث خطأ مؤقت أثناء الإرسال، يرجى المحاولة مرة أخرى.');
       submitBtn.disabled = false;
       btnText.classList.remove('hidden');
       btnLoader.classList.add('hidden');
     }
   });
+
+  renderStep(1);
 })();
