@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏆 أفضل 5 أعمال — AI Video Challenge</title>
+<meta property="og:title" content="🏆 أفضل 5 أعمال — AI Video Challenge">
+<meta property="og:description" content="شاهد الفيديوهات الفائزة وأفضل 5 مشاركات في تحدي صناع فيديوهات الـ AI مع تفاصيل التقييم.">
+<meta property="og:image" content="https://ramisleem1.github.io/adforge-ai/winners/winners-banner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090c14;
+    --surface: #121726;
+    --surface-2: #192035;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.16);
+    --text: #f4f6fb;
+    --muted: #9aa5bc;
+    --gold: #f5b942;
+    --gold-soft: rgba(245,185,66,0.15);
+    --silver: #cbd5e1;
+    --silver-soft: rgba(203,213,225,0.14);
+    --bronze: #e08e5a;
+    --bronze-soft: rgba(224,142,90,0.15);
+    --accent: #6366f1;
+    --accent-soft: rgba(99,102,241,0.16);
+    --green: #22c55e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(ellipse at top center, #181f38 0%, var(--bg) 52%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    padding-bottom: 70px;
+  }
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 36px 0 28px;
+    text-align: center;
+  }
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(245,185,66,0.4);
+    background: rgba(245,185,66,0.1);
+    color: var(--gold);
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 4.5vw, 42px);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    background: linear-gradient(180deg, #ffffff 0%, #dbe2f2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    color: var(--muted);
+    max-width: 660px;
+    margin: 0 auto 24px;
+    font-size: 15px;
+  }
+  .hero-banner-wrap {
+    max-width: 460px;
+    margin: 0 auto 24px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(245,185,66,0.3);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.55), 0 0 40px rgba(245,185,66,0.08);
+  }
+  .hero-banner-wrap img {
+    width: 100%;
+    display: block;
+  }
+
+  /* Sticky Switcher */
+  .switcher-bar {
+    position: sticky;
+    top: 10px;
+    z-index: 30;
+    margin: 0 auto 26px;
+    padding: 12px 16px;
+    background: rgba(18, 23, 38, 0.92);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+  }
+  .switcher-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .switcher-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sw-btn {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 7px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .sw-btn:hover { color: var(--text); border-color: var(--border-strong); }
+  .sw-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 4px 14px rgba(99,102,241,0.35);
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 22px;
+  }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card.rank-1 {
+    border-color: rgba(245,185,66,0.55);
+    box-shadow: 0 0 32px rgba(245,185,66,0.09);
+  }
+  .card.rank-2 { border-color: rgba(203,213,225,0.4); }
+  .card.rank-3 { border-color: rgba(224,142,90,0.4); }
+
+  .card-head {
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.015);
+  }
+  .rank-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .medal {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 900;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .rank-1 .medal { background: var(--gold-soft); border-color: rgba(245,185,66,0.5); color: var(--gold); }
+  .rank-2 .medal { background: var(--silver-soft); border-color: rgba(203,213,225,0.45); color: var(--silver); }
+  .rank-3 .medal { background: var(--bronze-soft); border-color: rgba(224,142,90,0.45); color: var(--bronze); }
+
+  .title-wrap h2 {
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .prize-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    margin-top: 3px;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .rank-1 .prize-tag { background: var(--gold-soft); color: var(--gold); }
+  .rank-2 .prize-tag { background: var(--silver-soft); color: var(--silver); }
+  .rank-3 .prize-tag { background: var(--bronze-soft); color: var(--bronze); }
+  .prize-tag.honorable { background: var(--accent-soft); color: #a5b4fc; }
+
+  .score-pill {
+    text-align: center;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    padding: 6px 12px;
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+  .score-pill strong {
+    display: block;
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  .score-pill span {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* Video Section */
+  .video-box {
+    padding: 14px 16px;
+    background: #06080f;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hook-tabs {
+    width: 100%;
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .hook-btn {
+    flex: 1;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 8px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .hook-btn.active {
+    background: var(--accent-soft);
+    color: #c7d2fe;
+    border-color: rgba(99,102,241,0.55);
+  }
+  .iframe-wrap {
+    width: 100%;
+    max-width: 290px;
+    aspect-ratio: 9 / 16;
+    background: #000;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.12);
+    position: relative;
+  }
+  .iframe-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  /* Card Body */
+  .card-body {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+  }
+  .rubric {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    background: rgba(255,255,255,0.02);
+    padding: 10px 8px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .r-col { text-align: center; }
+  .r-name { font-size: 10.5px; color: var(--muted); display: block; }
+  .r-score { font-size: 13px; font-weight: 800; }
+  .r-track {
+    height: 4px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .r-fill { height: 100%; border-radius: 99px; }
+
+  .note-block {
+    font-size: 13px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border-right: 3px solid var(--green);
+  }
+  .note-block.tip {
+    border-right-color: var(--gold);
+    background: rgba(245,185,66,0.06);
+  }
+  .note-block strong {
+    display: block;
+    font-size: 12.5px;
+    margin-bottom: 3px;
+  }
+  .note-block.good strong { color: #86efac; }
+  .note-block.tip strong { color: #fcd34d; }
+
+  .drive-btn {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    background: rgba(99,102,241,0.15);
+    color: #c7d2fe;
+    border: 1px solid rgba(99,102,241,0.38);
+    padding: 10px 14px;
+    border-radius: 11px;
+    font-weight: 800;
+    font-size: 13.5px;
+    transition: all 0.15s;
+  }
+  .drive-btn:hover {
+    background: rgba(99,102,241,0.28);
+    color: #fff;
+  }
+
+  /* Criteria Section */
+  .criteria-sec {
+    margin-top: 44px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+  }
+  .criteria-sec h3 {
+    font-size: 19px;
+    font-weight: 900;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .c-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 14px;
+  }
+  .c-box strong {
+    display: block;
+    font-size: 14px;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .c-box p {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 36px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header class="hero">
+    <div class="hero-pill">🏆 AI VIDEO CHALLENGE • TOP 5 SHOWCASE</div>
+    <h1>أفضل 5 أعمال في المسابقة</h1>
+    <p>مجمعنالكم شغل أول 5 مراكز بكل شفافية عشان تتفرجوا على الفيديوهات بنفسكم وتشوفوا تفاصيل التقييم والفروقات اللي حسمت المراكز الأولى.</p>
+    <div class="hero-banner-wrap">
+      <img src="winners-banner.jpg" alt="AI Video Challenge Official Winners">
+    </div>
+  </header>
+
+  <div class="switcher-bar">
+    <div class="switcher-label">🎬 اختار الهوك عشان تقارن بين الـ 5 متسابقين مباشرة:</div>
+    <div class="switcher-btns">
+      <button class="sw-btn active" data-global-hook="0">Hook 01 (الممر)</button>
+      <button class="sw-btn" data-global-hook="1">Hook 02 (الحصالة)</button>
+      <button class="sw-btn" data-global-hook="2">Hook 03 (فتح الهدية)</button>
+    </div>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <section class="criteria-sec">
+    <h3>⚖️ كيف تم التقييم (من 100 نقطة)؟</h3>
+    <div class="criteria-grid">
+      <div class="c-box">
+        <strong>1. ثبات الشخصيات والمنتج (25)</strong>
+        <p>ثبات ملامح الأطفال، بيجامات الكريسماس والشجرة، تاج From Bubba، علبة المنتج، وحركة القطار المقلوب فوق التراك.</p>
+      </div>
+      <div class="c-box">
+        <strong>2. الـ 3 هوكس والإيقاع (20)</strong>
+        <p>تنفيذ الـ 3 نسخ بالهوكس المطلوبة ونصوصها الواضحة، مع إيقاع سريع وإحساس تصوير iPhone منزلي طبيعي.</p>
+      </div>
+      <div class="c-box">
+        <strong>3. السكريبت والكابشنز (20)</strong>
+        <p>الالتزام بالسكريبت كلمة بكلمة، كابشنز نظيفة بدون أخطاء إملائية في الـ Safe Zone، و End Card نظيفة.</p>
+      </div>
+      <div class="c-box">
+        <strong>4. الصوت والمشاعر (20)</strong>
+        <p>تمثيل صوتي طبيعي، مشهد بكاء مؤثر، SFX متناسقة، ومستوى صوت متوازن جاهز للنشر على المنصات.</p>
+      </div>
+      <div class="c-box">
+        <strong>5. الالتزام والـ QC (15)</strong>
+        <p>مدة 30 ثانية بالملّي، 1080p، صفر فريمات سوداء، تسمية الملفات، والانتباه لكل تفاصيل البريف.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    شكراً لكل متسابق شارك وتعب في التحدي — بالتوفيق للجميع في التحديات الجاية 🚀
+  </footer>
+</div>
+
+<script>
+const TOP5 = [
+  {
+    rank: 1,
+    medal: "🥇",
+    name: "عبد الرحمن جابر",
+    prize: "المركز الأول • 5,000 جنيه",
+    honorable: false,
+    score: 96,
+    scores: { vis: 25, hook: 20, scr: 18, aud: 19, pro: 14 },
+    drive: "https://drive.google.com/drive/folders/1HIEZ5rKU55-QCnnN-nV3qjkQbbv9yMuH",
+    hooks: [
+      { label: "Hook 01", id: "19ZmAkHAJ7Kg_4szSwlnWUSA0ivhn3OMt" },
+      { label: "Hook 02", id: "1vXT9doEqW-yaDY8-eub8mF98EAaDa55I" },
+      { label: "Hook 03", id: "1aRR3gmFYdSrSg5Bysnbbfe4idDsIHRKb" }
+    ],
+    good: "التزام كامل بكل تفصيلة دقيقة في البريف (25/25 في ثبات الشخصيات والمنتج، بيجامات الكريسماس، تاج From Bubba، القطار المقلوب، لمسة weeks earlier في Hook 03، ومستوى صوت معياري جاهز للنشر -14.8 LUFS + 30.00s بالملّي).",
+    tip: "استخدام ستايل كابشنز TikTok الأبيض البسيط بدل البوكس الأزرق هيدّي إحساس UGC طبيعي أكتر."
+  },
+  {
+    rank: 2,
+    medal: "🥈",
+    name: "محمد عمر",
+    prize: "المركز الثاني • 3,000 جنيه",
+    honorable: false,
+    score: 95,
+    scores: { vis: 24, hook: 20, scr: 19, aud: 18, pro: 14 },
+    drive: "https://drive.google.com/drive/folders/1bd8J7koL78WAC4rFAB611nWAXBqLjgd_",
+    hooks: [
+      { label: "Hook 01", id: "1AYMoR194CJU0s-IB5RJFR12frGPdf9mW" },
+      { label: "Hook 02", id: "1xAQn3QvxQ8FTM5AqmLKXIccxvQiGr12Q" },
+      { label: "Hook 03", id: "11ggEXHIo9T8AMJ7m6Tz0E9QyUyEKIFUK" }
+    ],
+    good: "فارق نقطة واحدة فقط عن الأول! أنضف كابشنز ستايل TikTok في المسابقة كلها، علبة Gravity Tracks طبق الأصل في الـ End Card، مشهد بكاء مؤثر جداً، و30.00s بالملّي بدون أي خطأ تقني.",
+    tip: "رفع مستوى الصوت الإجمالي شوية للوصول لـ -15 LUFS ومراجعة قص آخر كلمة خفيف في الثانية 00:09."
+  },
+  {
+    rank: 3,
+    medal: "🥉",
+    name: "محمد سعيد",
+    prize: "المركز الثالث • 2,000 جنيه",
+    honorable: false,
+    score: 92,
+    scores: { vis: 23, hook: 19, scr: 17, aud: 18, pro: 15 },
+    drive: "https://drive.google.com/drive/folders/170dVSDxpve_PUJxewjqoFgyNt5bpMk6k",
+    hooks: [
+      { label: "Hook 01", id: "1WgQH5CS2R5guy8X_8XfpBHENmMTXPCfe" },
+      { label: "Hook 02", id: "1TWBdFnP3-0guaBFviNZajLCLDt9tCPGn" },
+      { label: "Hook 03", id: "1Oan8OhIr952HetpBHfOUk5JKfSOipIxt" }
+    ],
+    good: "أول تسليم في المسابقة كلها (بسرعة تنفيذ مبهرة!) مع 30.00s بالملّي، ثبات شخصيات ومنتج قوي جداً، سكريبت 100% كلمة بكلمة، وأسلوب تسليم وتسمية ملفات مثالي.",
+    tip: "إظهار إيد الأم ماسكة الموبايل في لقطة 00:03 وتجربة كابشنز TikTok البيضاء البسيطة."
+  },
+  {
+    rank: 4,
+    medal: "#4",
+    name: "عمرو العوضي",
+    prize: "المركز الرابع • شهادة تميز",
+    honorable: true,
+    score: 87,
+    scores: { vis: 23, hook: 18, scr: 16, aud: 16, pro: 14 },
+    drive: "https://drive.google.com/drive/folders/1yUQ22sA-6BX2yeIjDItiXQtsRBJMXXW0",
+    hooks: [
+      { label: "Hook 01", id: "1j_nBlzfFKG2aj5Na5aDgOpFIg_5lcpIL" },
+      { label: "Hook 02", id: "15CFDOnmEJnsUbryOADO5QcPSeZfSa1iG" },
+      { label: "Hook 03", id: "1xqzq9YumBphYlVvx0lwrRtApDWs85020" }
+    ],
+    good: "جودة بصرية وتقنية ممتازة (30.00s بالملّي، صوت معياري -14.8 LUFS، القطار بيلف مقلوب، تاج To Sissy From Bubba، وبيجامات كريسماس متناسقة).",
+    tip: "مراجعة كل جمل السكريبت وتوزيع أصوات الشخصيات (الأم والولد) قبل التصدير النهائي."
+  },
+  {
+    rank: 5,
+    medal: "#5",
+    name: "شريف محمد عشماوي",
+    prize: "المركز الخامس • شهادة تميز",
+    honorable: true,
+    score: 83,
+    scores: { vis: 22, hook: 16, scr: 17, aud: 18, pro: 10 },
+    drive: "https://drive.google.com/drive/folders/1Bb0VHKDdZR3b0VVymHadwsqZcWyS1Jcm",
+    hooks: [
+      { label: "Hook 01", id: "1Ce7Lr3PgnitqFWZIMScppsTYIIyPOFOZ" },
+      { label: "Hook 02", id: "1Bv6JDpfk190onR-xyknoFQKQ0YMRB0yg" },
+      { label: "Hook 03", id: "13PxXni8avB2WhFb3fpZA-q5_KIRLbjJz" }
+    ],
+    good: "تنفيذ جميل جداً للـ 3 هوكس بالكامل مع ثبات شخصيات، بيجامات كريسماس، علبة المنتج، القطار المقلوب، سكريبت كامل 100%، وصوت وموسيقى دافئة.",
+    tip: "رفع النسخة الأصلية 1080p مباشرة على Drive بدون ضغط واتساب ومراجعة ثبات اللبس في آخر لقطتين."
+  }
+];
+
+let globalHookIdx = 0;
+
+function barColor(pct) {
+  if (pct >= 88) return '#22c55e';
+  if (pct >= 72) return '#6366f1';
+  return '#f59e0b';
+}
+
+function render() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = TOP5.map(c => {
+    const h = c.hooks[globalHookIdx];
+    const rubricHtml = [
+      { n: 'ثبات', v: c.scores.vis, m: 25 },
+      { n: 'هوكس', v: c.scores.hook, m: 20 },
+      { n: 'سكريبت', v: c.scores.scr, m: 20 },
+      { n: 'صوت', v: c.scores.aud, m: 20 },
+      { n: 'التزام', v: c.scores.pro, m: 15 },
+    ].map(r => {
+      const pct = Math.round((r.v / r.m) * 100);
+      return `<div class="r-col">
+        <span class="r-name">${r.n}</span>
+        <span class="r-score">${r.v}<span style="font-size:10px;color:var(--muted)">/${r.m}</span></span>
+        <div class="r-track"><div class="r-fill" style="width:${pct}%;background:${barColor(pct)}"></div></div>
+      </div>`;
+    }).join('');
+
+    const tabsHtml = c.hooks.map((hk, idx) =>
+      `<button class="hook-btn ${idx === globalHookIdx ? 'active' : ''}" data-rank="${c.rank}" data-hidx="${idx}">${hk.label}</button>`
+    ).join('');
+
+    return `
+    <article class="card rank-${c.rank}">
+      <div class="card-head">
+        <div class="rank-info">
+          <div class="medal">${c.medal}</div>
+          <div class="title-wrap">
+            <h2>${c.name}</h2>
+            <span class="prize-tag ${c.honorable ? 'honorable' : ''}">${c.prize}</span>
+          </div>
+        </div>
+        <div class="score-pill">
+          <strong>${c.score}</strong>
+          <span>من 100</span>
+        </div>
+      </div>
+
+      <div class="video-box">
+        <div class="hook-tabs">${tabsHtml}</div>
+        <div class="iframe-wrap">
+          <iframe src="https://drive.google.com/file/d/${h.id}/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="rubric">${rubricHtml}</div>
+
+        <div class="note-block good">
+          <strong>✅ إيه اللي ميّز الشغل ده:</strong>
+          ${c.good}
+        </div>
+
+        <div class="note-block tip">
+          <strong>💡 ملاحظة بسيطة للتحسين:</strong>
+          ${c.tip}
+        </div>
+
+        <a class="drive-btn" href="${c.drive}" target="_blank" rel="noopener">
+          📁 فتح الفولدر الكامل على Google Drive ↗
+        </a>
+      </div>
+    </article>`;
+  }).join('');
+
+  document.querySelectorAll('.hook-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const rank = Number(btn.dataset.rank);
+      const hidx = Number(btn.dataset.hidx);
+      const item = TOP5.find(x => x.rank === rank);
+      const card = btn.closest('.card');
+      card.querySelectorAll('.hook-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      card.querySelector('iframe').src = `https://drive.google.com/file/d/${item.hooks[hidx].id}/preview`;
+    });
+  });
+}
+
+document.querySelectorAll('[data-global-hook]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    globalHookIdx = Number(btn.dataset.globalHook);
+    document.querySelectorAll('[data-global-hook]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
